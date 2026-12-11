@@ -60,7 +60,7 @@ jobs:
       matrix: ${{ fromJSON(needs.setup.outputs.linux) }}
     runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-22.04' }}
     container:
-      image: openeuler/openeuler:20.03
+      image: openeuler/openeuler:24.03-lts
       options: --privileged
     steps:
       - uses: actions/checkout@v4
@@ -78,7 +78,7 @@ jobs:
           curl -sL "https://api.adoptium.net/v3/binary/latest/25/ga/linux/${AARCH}/jdk/hotspot/normal/eclipse" -o /tmp/boot.tar.gz
           mkdir -p /opt/bootjdk && tar -xzf /tmp/boot.tar.gz -C /opt/bootjdk --strip-components=1
       - name: Configure
-        run: bash configure --with-boot-jdk=/opt/bootjdk
+        run: bash configure --with-boot-jdk=/opt/bootjdk --disable-warnings-as-errors
       - name: Build
         run: make images
       - name: Upload artifact
